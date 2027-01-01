@@ -1,5 +1,5 @@
 law,max_abs_rho_minus_essinf_X,max_abs_idm_difference,n_checks,n_violations
 bernoulli,0,0,183,0
-two_point,1.000088901e-12,2.000177801e-12,183,0
-three_point,1.000088901e-12,2.000177801e-12,183,0
+two_point,4.440892099e-16,8.881784197e-16,183,0
+three_point,4.440892099e-16,4.440892099e-16,183,0
 skewed,0,0,183,0

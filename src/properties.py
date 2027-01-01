@@ -108,7 +108,11 @@ def summarize(results: list[Comparison]) -> dict[str, float | int]:
     """Number of checks and violations, largest difference and largest z-score."""
     if not results:
         raise ValueError("no comparisons to summarise")
-    z_scores = [r.diff / r.std_error for r in results if r.std_error > 0]
+    z_scores = [
+        r.diff / r.std_error
+        for r in results
+        if r.std_error > 0 and abs(r.diff) > config.ABS_TOL
+    ]
     return {
         "n_checks": len(results),
         "n_violations": sum(r.violated for r in results),

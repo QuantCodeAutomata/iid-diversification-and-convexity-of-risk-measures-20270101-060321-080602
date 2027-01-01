@@ -78,6 +78,9 @@ def test_exp5_proof_construction_separates_convex_and_concave(small: None) -> No
     table = exp5.proof_construction().set_index(["distortion", "epsilon"])
     assert (table.loc["square", "predicted_limit"] > 0).all()
     assert (table.loc["sqrt", "predicted_limit"] < 0).all()
+    smallest = table.xs(table.index.get_level_values("epsilon").min(), level="epsilon")
+    gap = (smallest["difference_over_eps"] - smallest["predicted_limit"]).abs()
+    assert (gap < 0.01).all()
 
 
 def test_exp6_ipm_fails_and_idc_holds(small: None) -> None:

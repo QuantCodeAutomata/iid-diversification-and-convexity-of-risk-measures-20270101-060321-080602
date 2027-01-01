@@ -1,12 +1,12 @@
 experiment,claim,paper,observed,holds
 exp5,"rho_h: exact sum, CVaR formula and quadrature agree",identity,"max error 0.0e+00 (CVaR formula), 1.7e-03 (samples vs quadrature)",True
-exp5,"rho_h is normalised, monetary, positively homogeneous, law invariant",holds,max error 2.4e-12,True
+exp5,"rho_h is normalised, monetary, positively homogeneous, law invariant",holds,max error 7.1e-15,True
 exp5,concave h: IDM holds (Theorem 4.2),holds,0 violations in 1728 checks,True
 exp5,"concave h: IDC, IPM, IPC hold (Proposition 2.2)",hold,0 violations over all four properties,True
 exp5,h = p^2: IDM fails (Theorem 4.2),fails,"891 of 891 Bernoulli instances (max 0.0563), 2963 of 3000 random instances, 812 of 864 checks on the common test laws",True
-exp5,"proof of Theorem 4.2: u=(1-2e,e,e), v=(1-2e,2e,0) violates IDM for h = p^2",limit 0.0200,"0.0313 at e=0.01, 0.0223 at e=0.001",True
-exp5,"same construction, concave h: no violation",no violation,0 of 4 violated,True
+exp5,"proof of Theorem 4.2: u=(1-2e,e,e), v=(1-2e,2e,0) violates IDM for h = p^2",limit 0.0200,"0.0313 at e=0.01, 0.0223 at e=0.001, 0.0211 at e=0.0001, 0.0210 at e=1e-05, 0.0209 at e=1e-06",True
+exp5,"same construction, concave h: no violation",no violation,0 of 10 violated,True
 exp5,Lemma 4.1: difference quotient tends to the integral (4.3),limit,max error 1.4e-03 at e = 0.0001,True
-exp5,Example 4.3: rho_h = ess inf X,equality,max |rho(X^w) - ess inf X| = 1.0e-12,True
-exp5,Example 4.3: IDM holds with equality,equality,"max |rho(X^u) - rho(X^v)| = 2.0e-12, 0 violations in 732",True
+exp5,Example 4.3: rho_h = ess inf X,equality,max |rho(X^w) - ess inf X| = 4.4e-16,True
+exp5,Example 4.3: IDM holds with equality,equality,"max |rho(X^u) - rho(X^v)| = 8.9e-16, 0 violations in 732",True
 exp5,Example 4.3: convexity and quasi-convexity fail for Y = 1 - X,fail,"rho(X) = 6.6e-07, rho(Y) = 3.0e-06, rho((X+Y)/2) = 0.500000",True
