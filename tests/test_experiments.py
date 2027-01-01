@@ -75,7 +75,8 @@ def test_exp5_essinf_satisfies_idm_with_equality_but_is_not_convex(small: None) 
 
 
 def test_exp5_proof_construction_separates_convex_and_concave(small: None) -> None:
-    table = exp5.proof_construction().set_index(["distortion", "epsilon"])
+    table = exp5.proof_construction()
+    table = table[table["eta"] == table["eta"].min()].set_index(["distortion", "epsilon"])
     assert (table.loc["square", "predicted_limit"] > 0).all()
     assert (table.loc["sqrt", "predicted_limit"] < 0).all()
     smallest = table.xs(table.index.get_level_values("epsilon").min(), level="epsilon")

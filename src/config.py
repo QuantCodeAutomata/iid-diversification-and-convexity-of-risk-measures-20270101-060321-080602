@@ -108,7 +108,7 @@ EXP5_SEARCH_P = (0.01, 0.99, 99)  # grid (low, high, points) of Bernoulli p
 EXP5_SEARCH_LAMBDA = (0.55, 0.95, 9)  # grid (low, high, points) of the larger weight
 EXP5_RANDOM_INSTANCES = 3000  # random (law, u, v) instances of the broad search
 EXP5_AXIOM_TRIALS = 50  # random laws for normalisation/monotonicity/cash/scaling checks
-EXP5_PROOF_ETA = 0.05  # eta of the discrete analogue of (4.4) in the Theorem 4.2 proof
+EXP5_PROOF_ETAS = (0.2, 0.05, 0.01)  # decreasing eta of Y_eta, equation (4.4)
 EXP5_PROOF_X_P_D = (0.5, 0.3, 0.1)  # (x, p, d) of the Theorem 4.2 proof
 EXP5_PROOF_EPSILONS = (1e-2, 1e-3, 1e-4, 1e-5, 1e-6)  # eps of u = (1-2eps, eps, eps), v = (1-2eps, 2eps, 0)
 EXP5_ESSINF_SAMPLE_SIZES = (1_000, 10_000, 100_000, 200_000)  # sample-minimum bias study

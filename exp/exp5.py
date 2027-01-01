@@ -157,28 +157,29 @@ def proof_construction() -> pd.DataFrame:
     """
     x, p, d = config.EXP5_PROOF_X_P_D
     q, r = x - d / (1.0 - p), d / (p * (1.0 - p))
-    matrix = proof_law_matrix(
-        config.EXP5_PROOF_ETA, q, r, p, config.EXP5_PROOF_SAMPLES, 3, config.SEEDS[0]
-    )
-    source = SampleSource(matrix)
     rows = []
-    for name in ("square", "sqrt", "cvar"):
-        h = DISTORTIONS[name]
-        predicted = float(h(x + d) + h(x - d) - 2.0 * h(x))
-        for eps in config.EXP5_PROOF_EPSILONS:
-            u = np.array([1.0 - 2.0 * eps, eps, eps])
-            v = np.array([1.0 - 2.0 * eps, 2.0 * eps, 0.0])
-            result = compare(partial(risk.distortion, h=h), source, u, v)
-            rows.append(
-                {
-                    "distortion": name,
-                    "epsilon": eps,
-                    "predicted_limit": predicted,
-                    "difference_over_eps": result.diff / eps,
-                    "std_error_over_eps": result.std_error / eps,
-                    "idm_violated": result.violated,
-                }
-            )
+    for eta in config.EXP5_PROOF_ETAS:
+        source = SampleSource(
+            proof_law_matrix(eta, q, r, p, config.EXP5_PROOF_SAMPLES, 3, config.SEEDS[0])
+        )
+        for name in ("square", "sqrt", "cvar"):
+            h = DISTORTIONS[name]
+            predicted = float(h(x + d) + h(x - d) - 2.0 * h(x))
+            for eps in config.EXP5_PROOF_EPSILONS:
+                u = np.array([1.0 - 2.0 * eps, eps, eps])
+                v = np.array([1.0 - 2.0 * eps, 2.0 * eps, 0.0])
+                result = compare(partial(risk.distortion, h=h), source, u, v)
+                rows.append(
+                    {
+                        "distortion": name,
+                        "eta": eta,
+                        "epsilon": eps,
+                        "predicted_limit": predicted,
+                        "difference_over_eps": result.diff / eps,
+                        "std_error_over_eps": result.std_error / eps,
+                        "idm_violated": result.violated,
+                    }
+                )
     return pd.DataFrame(rows)
 
 
@@ -373,11 +374,13 @@ def main() -> None:
     ]
     square_proof = proof[proof["distortion"] == "square"]
     concave_proof = proof[proof["distortion"] != "square"]
+    finest = square_proof[square_proof["epsilon"] == square_proof["epsilon"].min()]
     claims += [
         claim(NAME, "proof of Theorem 4.2: u=(1-2e,e,e), v=(1-2e,2e,0) violates IDM for h = p^2",
               f"limit {square_proof['predicted_limit'].iloc[0]:.4f}",
-              ", ".join(f"{r.difference_over_eps:.4f} at e={r.epsilon:g}"
-                        for r in square_proof.itertuples()),
+              ", ".join(f"{r.difference_over_eps:.4f} at eta={r.eta:g}"
+                        for r in finest.itertuples())
+              + f" (e={finest['epsilon'].iloc[0]:g})",
               bool(square_proof["idm_violated"].all())),
         claim(NAME, "same construction, concave h: no violation", "no violation",
               f"{int(concave_proof['idm_violated'].sum())} of {len(concave_proof)} violated",
