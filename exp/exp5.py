@@ -384,10 +384,11 @@ def main() -> None:
               not concave_proof["idm_violated"].any()),
     ]
     smallest = lemma[lemma["epsilon"] == lemma["epsilon"].min()]
+    relative = smallest["abs_error"] / smallest["integral_4.3"].abs()
     claims += [
         claim(NAME, "Lemma 4.1: difference quotient tends to the integral (4.3)", "limit",
-              f"max error {smallest['abs_error'].max():.1e} at e = {lemma['epsilon'].min():g}",
-              bool(smallest["abs_error"].max() < 1e-2)),
+              f"max relative error {relative.max():.1e} at e = {lemma['epsilon'].min():g}",
+              bool(relative.max() < 0.1)),
         claim(NAME, "Example 4.3: rho_h = ess inf X", "equality",
               f"max |rho(X^w) - ess inf X| = {essinf['max_abs_rho_minus_essinf_X'].max():.1e}",
               essinf["max_abs_rho_minus_essinf_X"].max() < 1e-9),

@@ -116,7 +116,7 @@ EXP5_ESSINF_SAMPLE_SIZES = (1_000, 10_000, 100_000, 200_000)  # sample-minimum b
 EXP5_LEMMA_ATOM_MASS = 0.4
 EXP5_LEMMA_UNIFORMS = ((-2.0, -1.0, 0.3), (1.0, 2.0, 0.3))
 EXP5_LEMMA_P = 0.3
-EXP5_LEMMA_EPSILONS = (1e-1, 3e-2, 1e-2, 3e-3, 1e-3, 1e-4)
+EXP5_LEMMA_EPSILONS = (1e-1, 3e-2, 1e-2, 3e-3, 1e-3, 1e-4, 1e-6, 1e-8)
 
 # --- Experiment 6: distribution-based functional (Example 5.1) ------------
 EXP6_POOL_SIZES = (1, 2, 3)  # pool sizes of the exact Bernoulli(1/2) computation
