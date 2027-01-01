@@ -1,0 +1,9 @@
+quantity,value
+l_0(0),0
+left derivative at 0,1
+right derivative at 0,1
+jump of l_0'' across 0 (points +-step),1.999975e-05
+min first difference on grid,8.881784197e-16
+min l_0(x) - x on grid,0
+l_0''(2),-0.1353352832
+"midpoint gap at (1.5, 2.5)",0.01690204104

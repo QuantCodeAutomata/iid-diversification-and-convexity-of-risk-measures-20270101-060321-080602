@@ -1,0 +1,7 @@
+check,n_cases,n_true,expected_true
+"(1/2,1/2) < (3/4,1/4) < (1,0)",2,2,2
+reverse of the reference chain,2,0,0
+generated pairs u < v,96,96,96
+IPM weights e/(n+1) < e/n (zero padding),5,5,5
+"IDC weights w < (1,0,...,0)",60,60,60
+IPC weights e/n < (1),5,5,5

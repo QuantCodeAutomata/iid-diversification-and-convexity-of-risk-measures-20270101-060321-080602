@@ -1,0 +1,4 @@
+property,n_checks,n_violations,max_diff
+IDM,2000,410,0.05765541344
+IDC,1000,0,-1.524855676e-06
+IPM,1000,0,-7.994798574e-07

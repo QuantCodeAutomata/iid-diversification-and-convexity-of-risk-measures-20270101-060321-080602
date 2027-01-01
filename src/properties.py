@@ -62,7 +62,8 @@ def weight_pairs(
     """The (a, b) weight vectors whose inequality rho(X^a) <= rho(X^b) defines ``name``.
 
     IDM uses majorization ``pairs`` u < v, IDC the simplex ``weights`` w against
-    the single loss, IPM and IPC equal weights up to ``pool_max_n``.
+    the single loss. IPM compares X^[n+1] with X^[n] for n = 1..``pool_max_n`` and
+    IPC compares X^[n] with X for n = 2..``pool_max_n``.
     """
     if name == "IDM":
         if not pairs or not all(is_majorized(u, v) for u, v in pairs):
@@ -73,7 +74,7 @@ def weight_pairs(
             raise ValueError("IDC needs weight vectors")
         return [(w, single_exposure(len(w))) for w in weights]
     if name == "IPM":
-        return [(equal_weights(n + 1), equal_weights(n)) for n in range(1, pool_max_n)]
+        return [(equal_weights(n + 1), equal_weights(n)) for n in range(1, pool_max_n + 1)]
     if name == "IPC":
         return [(equal_weights(n), np.ones(1)) for n in range(2, pool_max_n + 1)]
     raise ValueError(f"unknown property {name}")

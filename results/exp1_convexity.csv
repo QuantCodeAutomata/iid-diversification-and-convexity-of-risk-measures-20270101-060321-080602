@@ -1,0 +1,13 @@
+functional,property,n_checks,n_violations,max_diff,max_z
+expected_loss_x^2,CX,120,0,-0.1145549548,
+expected_loss_x^2,QC,120,0,-0.2397216934,
+shortfall_exp(x)-1,CX,120,0,-0.02887084889,
+shortfall_exp(x)-1,QC,120,0,-0.08492175322,
+distortion_sqrt(p),CX,120,0,-0.002151468299,
+distortion_sqrt(p),QC,120,0,-0.0315323533,
+distortion_cvar,CX,120,0,5.004885395e-13,
+distortion_cvar,QC,120,0,-0.0106756545,
+expected_loss_x^2,CC,8,0,-0.0625,
+shortfall_exp(x)-1,CC,8,0,-0.03092980362,
+distortion_sqrt(p),CC,8,0,-0.05579176312,
+distortion_cvar,CC,8,0,0,

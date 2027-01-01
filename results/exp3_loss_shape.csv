@@ -1,0 +1,10 @@
+quantity,value,expected
+l(0),0,0
+min l'(x) on grid,0.4375001048,
+max l''(x) for x < -log 16,-0.0001379651902,
+min l''(x) for x > -log 16,8.105479423e-05,
+l''(-log 16),0,0
+max error of l' vs finite difference,5.594102959e-09,0
+max error of l'' vs finite difference,4.399737463e-09,0
+max relative error of the cross-zero identity,2.942091015e-15,0
+"min of l(x)+l(y)-2l((x+y)/2), x<0<y",7.500078125e-05,

@@ -160,7 +160,7 @@ def test_monte_carlo_comparison_has_standard_error_and_detects_reverse() -> None
 
 def test_property_pairs_respect_definitions() -> None:
     ipm = weight_pairs("IPM", pool_max_n=4)
-    assert [(len(a), len(b)) for a, b in ipm] == [(2, 1), (3, 2), (4, 3)]
+    assert [(len(a), len(b)) for a, b in ipm] == [(2, 1), (3, 2), (4, 3), (5, 4)]
     ipc = weight_pairs("IPC", pool_max_n=config.POOL_MAX_N)
     assert all(len(b) == 1 for _, b in ipc)
     with pytest.raises(ValueError):

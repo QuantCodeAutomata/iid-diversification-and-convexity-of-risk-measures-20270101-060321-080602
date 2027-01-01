@@ -70,6 +70,14 @@ def loss_ex36(x: np.ndarray) -> np.ndarray:
     )
 
 
+def gap_ex36(x: np.ndarray) -> np.ndarray:
+    """g_0(x) = l_0(x) - x, free of cancellation for large x."""
+    x = np.asarray(x, dtype=float)
+    positive = np.maximum(x, 0.0)
+    negative = np.minimum(x, 0.0)
+    return np.where(x <= 0, np.expm1(negative) - negative, 0.5 * positive**2 * np.exp(-positive))
+
+
 def loss_ex36_d2(x: np.ndarray) -> np.ndarray:
     """Second derivative of l_0: e^x for x <= 0, (1 - 2x + x^2/2) e^{-x} for x > 0."""
     x = np.asarray(x, dtype=float)

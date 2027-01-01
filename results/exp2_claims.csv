@@ -1,0 +1,13 @@
+experiment,claim,paper,observed,holds
+exp2,convex l: E_l satisfies IDM,holds,0 violations in 2592 checks,True
+exp2,convex l: E_l satisfies IDC,holds,0 violations in 1620 checks,True
+exp2,convex l: E_l satisfies IPM,holds,0 violations in 405 checks,True
+exp2,convex l: E_l satisfies IPC,holds,0 violations in 324 checks,True
+exp2,convex l = x^2: IPC,holds,"0 violating pairs, max Delta 0",True
+exp2,convex l = exp(x): IPC,holds,"0 violating pairs, max Delta 0",True
+exp2,"convex l = max(0,x): IPC",holds,"0 violating pairs, max Delta 0",True
+exp2,non-convex l = sin(x): IPC,fails for some two-point X,"10000 violating pairs, max Delta 0.9999",True
+exp2,non-convex l = x^4-2x^2: IPC,fails for some two-point X,"1018 violating pairs, max Delta 0.5",True
+exp2,non-convex l = example_3.4: IPC,fails for some two-point X,"1734 violating pairs, max Delta 0.005366",True
+exp2,non-convex l = example_3.6: IPC,fails for some two-point X,"4945 violating pairs, max Delta 0.1075",True
+exp2,E_l(X^[2]) - E_l(X) = [l((x+y)/2) - (l(x)+l(y))/2] / 2,identity (proof of Proposition 3.1),max relative error 1.72e-16,True

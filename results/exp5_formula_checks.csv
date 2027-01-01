@@ -1,0 +1,11 @@
+check,law,abs_error
+cvar_vs_min_formula,bernoulli,0
+cvar_vs_min_formula,two_point,0
+cvar_vs_min_formula,three_point,0
+cvar_vs_min_formula,skewed,0
+empirical_vs_quad_sqrt,uniform,0.0006958084945
+empirical_vs_quad_cvar,uniform,0.0004370542793
+empirical_vs_quad_square,uniform,0.0001302427277
+empirical_vs_quad_sqrt,trunc_normal,0.001003715728
+empirical_vs_quad_cvar,trunc_normal,0.001704877927
+empirical_vs_quad_square,trunc_normal,0.0003825634277

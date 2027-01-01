@@ -1,0 +1,7 @@
+quantity,value
+min g on grid,0
+argmin g,0
+min g for |x| >= 1,0.2613487815
+g at left end of grid,14.99999969
+g at right end of grid,485143158.9
+max relative error of g = y^2 - y - log y,1.183544399e-15

@@ -1,0 +1,17 @@
+functional,property,n_checks,n_violations,max_diff
+expected_loss_x^2,IDM,864,0,0.0007767396926
+expected_loss_x^2,IDC,540,0,-0.03149322339
+expected_loss_x^2,IPM,135,0,-0.006960011111
+expected_loss_x^2,IPC,108,0,-0.1041575
+shortfall_exp(x)-1,IDM,864,0,0.001550812931
+shortfall_exp(x)-1,IDC,540,0,-0.01783181494
+shortfall_exp(x)-1,IPM,135,0,-0.00360030182
+shortfall_exp(x)-1,IPC,108,0,-0.05914992145
+distortion_sqrt(p),IDM,864,0,0.001263298236
+distortion_sqrt(p),IDC,540,0,-0.002973605716
+distortion_sqrt(p),IPM,135,0,-0.01088743982
+distortion_sqrt(p),IPC,108,0,-0.01811696977
+distortion_cvar,IDM,864,0,0.001012092015
+distortion_cvar,IDC,540,0,1.000977079e-12
+distortion_cvar,IPM,135,0,2.000177801e-12
+distortion_cvar,IPC,108,0,0

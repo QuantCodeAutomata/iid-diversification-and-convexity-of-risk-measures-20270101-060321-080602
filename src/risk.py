@@ -64,6 +64,15 @@ def oce(law: Law, loss: Function) -> float:
     return expectation(law) + best
 
 
+def oce_limit(law: Law, gap: Function, m_sequence: tuple[float, ...]) -> float:
+    """OCE (3.6) when inf_m E[g(X - m)] is approached as m -> -infinity (Example 3.6).
+
+    The infimum is taken over ``m_sequence``, a decreasing sequence of levels.
+    """
+    best = min(expectation(law, gap(law.values - m)) for m in m_sequence)
+    return expectation(law) + best
+
+
 def distortion(law: Law, h: Function) -> float:
     """Distortion risk measure (4.1) of a finite-support or empirical law.
 
@@ -79,6 +88,35 @@ def distortion(law: Law, h: Function) -> float:
         atoms, probs = law.values[order], law.probs[order]
         survival = np.minimum(np.cumsum(probs[::-1])[::-1][1:], 1.0)
     return float(atoms[0] + np.dot(h(survival), np.diff(atoms)))
+
+
+def mixture_distortion(
+    atoms: list[tuple[float, float]],
+    uniforms: list[tuple[float, float, float]],
+    h: Function,
+) -> float:
+    """Distortion risk measure (4.1) of a mixture of point masses and uniforms.
+
+    ``atoms`` holds (location, mass) and ``uniforms`` (low, high, mass). Between
+    consecutive support points the survival function is linear, and each piece
+    of the integral is evaluated by Gauss-Legendre quadrature.
+    """
+    locations = np.array([a for a, _ in atoms])
+    masses = np.array([m for _, m in atoms])
+    low = np.array([u[0] for u in uniforms])
+    high = np.array([u[1] for u in uniforms])
+    weight = np.array([u[2] for u in uniforms])
+    if abs(masses.sum() + weight.sum() - 1.0) > 1e-9:
+        raise ValueError("the masses of the mixture must sum to 1")
+    points = np.unique(np.concatenate([locations, low, high]))
+    nodes, node_weights = np.polynomial.legendre.leggauss(config.QUADRATURE_NODES)
+    total = float(points[0])
+    for left, right in zip(points[:-1], points[1:]):
+        x = 0.5 * (right - left) * nodes + 0.5 * (right + left)
+        survival = (locations > x[:, None]) @ masses
+        survival += np.clip((high - x[:, None]) / (high - low), 0.0, 1.0) @ weight
+        total += 0.5 * (right - left) * float(node_weights @ h(np.clip(survival, 0.0, 1.0)))
+    return total
 
 
 def moment_functional(law: Law) -> float:

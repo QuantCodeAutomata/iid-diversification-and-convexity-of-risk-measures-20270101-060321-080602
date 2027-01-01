@@ -54,6 +54,39 @@ def sample_matrix(name: str, n_samples: int, n_copies: int, seed: int) -> np.nda
     return draw_losses(name, (n_samples, n_copies), rng_for(seed, name))
 
 
+def ess_inf(name: str) -> float:
+    """Essential infimum of the named bounded loss distribution."""
+    lows = {
+        "two_point": min(config.TWO_POINT_VALUES),
+        "bernoulli": 0.0,
+        "uniform": config.UNIFORM_BOUNDS[0],
+        "trunc_normal": config.TRUNC_NORMAL_BOUNDS[0],
+        "mixture": min(min(b[0] for b in config.MIXTURE_UNIFORMS), config.MIXTURE_ATOM),
+    }
+    return float(lows[name])
+
+
+def proof_law_matrix(
+    eta: float, q: float, r: float, p: float, n_samples: int, n_copies: int, seed: int
+) -> np.ndarray:
+    """Iid draws of Y_eta, equation (4.4).
+
+    Unif[-eta, -eta/2], the atom 0, Unif[eta/2, eta] and Unif[1, 1 + eta] with
+    probabilities 1 - q - r, r, q - p and p.
+    """
+    if not (0.0 < p < q < q + r < 1.0):
+        raise ValueError("equation (4.4) needs 0 < p < q < q + r < 1")
+    rng = rng_for(seed, "proof-law")
+    size = (n_samples, n_copies)
+    component = rng.choice(4, size=size, p=[1.0 - q - r, r, q - p, p])
+    uniform = rng.random(size)
+    return np.select(
+        [component == 0, component == 1, component == 2],
+        [-eta + uniform * eta / 2.0, 0.0, eta / 2.0 + uniform * eta / 2.0],
+        default=1.0 + uniform * eta,
+    )
+
+
 def exact_sources() -> dict[str, FiniteSource]:
     """The finite-support test laws, evaluated without sampling."""
     return {

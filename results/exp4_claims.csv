@@ -1,0 +1,17 @@
+experiment,claim,paper,observed,holds
+exp4,E[X] <= rho(X) <= E[l(X)],holds,36 of 36 cases within bounds,True
+exp4,convex l: (3.5) equals E[X] + inf E[g(X-m)] (3.6),identity,max absolute difference 7.73e-10,True
+exp4,Example 3.7: g >= 0 with equality only at 0 (uniform gap),holds,"min g = 0.00e+00 at x = 0.00e+00, min over |x|>=1 is 0.2613",True
+exp4,Example 3.7: g = y^2 - y - log y with y = e^{x/2},identity,max relative error 1.18e-15,True
+exp4,"Example 3.6: l_0 is C^2, increasing, l_0(0)=0, l_0(x)>=x",holds,"slope jump 1.3e-10, curvature jump 2.0e-05, min increment 8.9e-16",True
+exp4,"Example 3.6: l_0 is not convex, l_0''(2) = -e^{-2}",l_0''(2) < 0,l_0''(2) = -0.135335,True
+exp4,convex l: IDM holds (Theorem 3.5),holds,0 violations in 1728 checks,True
+exp4,"convex l: IDC, IPM, IPC hold (Proposition 2.2)",hold,0 violations over all four properties,True
+exp4,Example 3.7: IDC holds,holds,0 violations in 1675 checks,True
+exp4,Example 3.7: IPM holds,holds,0 violations in 1162 checks,True
+exp4,Example 3.7: IPC holds,holds,0 violations in 135 checks,True
+exp4,Example 3.7: IDM and convexity fail (construction of Theorem 3.5),fail,"35 of 45 instances, max [rho(Y^u)-rho(Y^v)]/p = 0.212",True
+exp4,Example 3.7: IDM fails (random search),fails,410 violations in 2000 random wide-range instances; 0 in 1080 checks on the common test laws,True
+exp4,"rho(Y^w)/p -> l(w1 z) + l(w2 z), equation (3.8)",limit,max error 7.30e-03 at p = 1e-05,True
+exp4,Example 3.6: rho(X) = E[X],equality,max |rho(X) - E[X]| = 4.07e-23,True
+exp4,Example 3.6: rho is convex although l_0 is not,convex,0 convexity violations in 120; 0 IDM violations in 864,True

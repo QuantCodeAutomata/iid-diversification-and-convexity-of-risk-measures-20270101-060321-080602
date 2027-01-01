@@ -1,0 +1,15 @@
+experiment,claim,paper,observed,holds
+exp3,solver: rho(X) = log E[e^X] for l = e^x - 1,identity,max absolute error 3.72e-14,True
+exp3,convex l: IDM holds (Theorem 3.2),holds,0 violations in 1728 checks,True
+exp3,"convex l: IDC, IPM, IPC hold (Proposition 2.2)",hold,0 violations over all four properties,True
+exp3,Example 3.4: l(0) = 0 and l' > 0,holds,"l(0) = 0, min l' = 0.4375",True
+exp3,Example 3.4: l'' < 0 exactly for x < -log 16,holds,"max l'' left -1.38e-04, min l'' right 8.11e-05",True
+exp3,Example 3.4: cross-zero identity and midpoint convexity,holds,max relative error 2.94e-15,True
+exp3,Example 3.4: IDC holds,holds,0 violations in 3675 checks,True
+exp3,Example 3.4: IPM holds,holds,0 violations in 3162 checks,True
+exp3,Example 3.4: IPC holds,holds,0 violations in 135 checks,True
+exp3,Example 3.4: IDM fails (construction of Theorem 3.2),fails,"48 of 72 instances, max rho(Y^u)-rho(Y^v) = 0.008596",True
+exp3,Example 3.4: IDM fails (random search),fails,134 violations in 3000 random wide-range instances; 0 in 1080 checks on the common test laws,True
+exp3,IDM fails exactly where l(x-t)+l(x+t) < 2 l(x),proof of Theorem 3.2,sign agreement on 100.0% of instances,True
+exp3,Proposition 3.3: 2 l((x+y)/2) <= l(x) + l(y) for x < 0 < y,holds,0 violations in 3600 pairs,True
+exp3,E[l(X)] = 0 and rho((X1+X2)/2) <= 0 for p = l(y)/(l(y)-l(x)),holds,"max relative |E l(X)| 4.7e-13, max rho pooled -0.00187",True
