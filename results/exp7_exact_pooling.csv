@@ -1,0 +1,5 @@
+law,rho_pool_minus_rho_X,variance_identity_error,third_moment_identity_error
+bernoulli,9.769962617e-15,2.775557562e-17,6.938893904e-18
+skewed,2.664535259e-15,4.440892099e-16,8.881784197e-16
+three_point,1.165734176e-15,2.220446049e-16,2.775557562e-16
+two_point,9.992007222e-16,1.110223025e-16,4.440892099e-16

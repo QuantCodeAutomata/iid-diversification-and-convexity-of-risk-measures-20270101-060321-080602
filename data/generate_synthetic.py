@@ -46,6 +46,9 @@ def draw_losses(name: str, size: tuple[int, int], rng: np.random.Generator) -> n
         return np.select(
             [component == 0, component == 1], [first, second], default=config.MIXTURE_ATOM
         )
+    if name in ("beta_right", "beta_left"):
+        draws = rng.beta(*config.EXP7_BETA_SHAPE, size=size)
+        return draws if name == "beta_right" else -draws
     raise ValueError(f"unknown distribution {name}")
 
 

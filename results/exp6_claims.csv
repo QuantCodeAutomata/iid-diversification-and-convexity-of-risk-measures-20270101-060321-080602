@@ -1,0 +1,11 @@
+experiment,claim,paper,observed,holds
+exp6,X^[2] belongs to D_2 and rho(X^[2]) = 1/2,1/2,1/2,True
+exp6,"X^[3] has the four atoms 0, 1/3, 2/3, 1, so it is not in D_2","0, 1/3, 2/3, 1",0 1/3 2/3 1; in D2: False,True
+exp6,rho(X^[3]) = 3/2,3/2,3/2,True
+exp6,IPM fails,rho(X^[3]) > rho(X^[2]),3/2 > 1/2,True
+exp6,"IDM fails: (1/3,1/3,1/3) is majorised by (1/2,1/2,0)",fails,"rho(X^u) = 3/2, rho(X^v) = 1/2",True
+exp6,IPC holds for the Bernoulli pools (Table 2),holds,rho(X^[n]) <= rho(X) = 3/2,True
+exp6,IDC holds for X not in D_2,holds,0 violations in 4000 checks,True
+exp6,IDC holds with rho(X^w) = rho(X) = EX for X in D_2,equality,max |rho(X^w) - EX| = 5.3e-15 over 4000 checks,True
+exp6,X^w = S_1 + S_2 with uncorrelated sums for uniform Z,iid sums,"max error 6.7e-16, max |corr| 0.0025",True
+exp6,"normalised, law invariant, cash additive, positively homogeneous",holds,max error 4.4e-16,True

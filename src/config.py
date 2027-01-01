@@ -24,8 +24,8 @@ MAJORIZATION_TOL = 1e-12
 SOLVER_XTOL = 1e-12
 # Grid points bracketing the OCE infimum before bounded refinement; not specified.
 OCE_GRID_POINTS = 21
-# Decimals used to merge coinciding atoms of exact weighted sums; not specified.
-ATOM_DECIMALS = 12
+# Largest gap between atoms of an exact weighted sum that are merged, loss units; not specified.
+ATOM_TOL = 1e-11
 
 # Gauss-Legendre nodes per linear piece of a survival function; not specified.
 QUADRATURE_NODES = 64
@@ -121,9 +121,19 @@ EXP5_LEMMA_EPSILONS = (1e-1, 3e-2, 1e-2, 3e-3, 1e-3, 1e-4)
 # --- Experiment 6: distribution-based functional (Example 5.1) ------------
 EXP6_POOL_SIZES = (1, 2, 3)  # pool sizes of the exact Bernoulli(1/2) computation
 EXP6_BERNOULLI_P = 0.5  # Example 5.1
+EXP6_RANDOM_LAWS = 100  # random laws per class of D_2 status in the IDC check
+EXP6_NONMEMBER_ATOMS = (2, 4)  # support sizes that no sum of two iid variables has
+EXP6_SUMMAND_ATOMS = (2, 3)  # support sizes of the summand Z of members X = Z_1 + Z_2
+EXP6_VALUE_BOUNDS = (-5.0, 5.0)  # atom range of random laws, loss units
+EXP6_SHIFTS = (-3.0, 2.5)  # constants c of the cash-additivity check, loss units
+EXP6_SCALES = (0.5, 4.0)  # factors of the positive-homogeneity check
 
 # --- Experiment 7: moment-based functional (Example 5.2) ------------------
 EXP7_BERNOULLI_P = (1, 3)  # Bernoulli probability as (numerator, denominator), Example 5.2
 EXP7_WEIGHTS = ((1, 3), (2, 3))  # weights of Y as fractions, Example 5.2
 EXP7_POOL_MAX_N = 10  # pool sizes n = 1..10
 EXP7_RANDOM_WEIGHTS = 40  # unequal weight vectors per law for the IDC search
+EXP7_BETA_SHAPE = (1.0, 4.0)  # skewed continuous loss Beta(a, b); negated for left skew
+EXP7_MC_SAMPLES = 1_000_000  # Monte Carlo draws of each iid copy
+EXP7_SHIFTS = (-3.0, 2.5)  # constants c of the cash-additivity check, loss units
+EXP7_CURVE_POINTS = 41  # weights w_1 in [0, 1] of the two-asset curve

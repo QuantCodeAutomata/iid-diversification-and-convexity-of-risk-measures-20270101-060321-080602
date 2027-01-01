@@ -30,9 +30,11 @@ def finite_law(values: np.ndarray, probs: np.ndarray) -> Law:
         raise ValueError("values and probs must be non-empty arrays of equal length")
     if np.any(probs < 0) or abs(probs.sum() - 1.0) > 1e-9:
         raise ValueError("probabilities must be non-negative and sum to 1")
-    keys = np.round(values, config.ATOM_DECIMALS)
-    atoms, inverse = np.unique(keys, return_inverse=True)
-    mass = np.bincount(inverse, weights=probs, minlength=atoms.size)
+    order = np.argsort(values, kind="stable")
+    values, probs = values[order], probs[order]
+    # Merging by gaps, not by rounding, keeps equal atoms together whatever their size.
+    starts = np.flatnonzero(np.diff(values, prepend=-np.inf) > config.ATOM_TOL)
+    atoms, mass = values[starts], np.add.reduceat(probs, starts)
     return Law(atoms[mass > 0], mass[mass > 0])
 
 

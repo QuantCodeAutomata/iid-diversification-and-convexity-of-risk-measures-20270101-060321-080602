@@ -1,0 +1,11 @@
+experiment,claim,paper,observed,holds
+exp7,Var(X) = 2/9 and E[(X-EX)^3] = 2/27 for Bernoulli(1/3),"2/9, 2/27","2/9, 2/27",True
+exp7,Var(Y) = (5/9) Var(X) and third moment of Y is 1/3 of that of X,"5/9, 1/3","5/9, 1/3",True
+exp7,rho(Y) - rho(X) = 3/25 > 0,3/25,3/25,True
+exp7,"IDM fails: (1/2,1/2) is majorised by (1/3,2/3) and IPM keeps rho(X^[2]) = rho(X)",fails,rho(X^v) - rho(X^u) = 3/25,True
+exp7,Var(X^[n]) = Var(X)/n and third moment = m3/n^2 (exact laws),identity,max error 8.9e-16,True
+exp7,rho(X^[n]) = rho(X) for n = 1..10 (exact laws),equality,max |difference| 9.8e-15,True
+exp7,rho(X^[n]) = rho(X) for n = 1..10 (Monte Carlo),equality,0 violations in 210 checks,True
+exp7,IDC fails for positively skewed finite laws,fails,"120 of 120 weights violate, max difference 0.6166",True
+exp7,"IDC fails on samples of the Bernoulli, two-point and Beta(1,4) losses",fails,"bernoulli: 117/120, two_point: 118/120, beta_right: 118/120",True
+exp7,"normalised, law invariant, cash additive",holds,max error 1.2e-13,True

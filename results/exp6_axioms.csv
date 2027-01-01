@@ -1,0 +1,5 @@
+law,rho,abs_rho_zero,law_invariance_error,cash_additivity_error,homogeneity_error
+"two atoms, not in D2",2.9,0,0,4.440892099e-16,0
+"four atoms, not in D2",7,0,0,0,0
+"three atoms, not in D2",5,0,0,0,0
+"binomial, in D2",0.6,0,0,4.440892099e-16,0
